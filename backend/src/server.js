@@ -4,16 +4,19 @@ import express from "express"
 import connectToDB from "./config/db/connectToDb.js";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
+import cookieparser from "cookie-parser"
 
 const app = express();
 connectToDB();// Connecting to database
 // Adding Global Middlewares
 app.use(express.json());
+app.use(cookieparser());
 app.use(errorMiddleware);
 app.get("/health",(req,res)=>{
     res.send({success:true,message:"server is Running Perfectly"});
 })
 app.use("/api/v1/auth", authRoutes);
+
 const PORT =  process.env.PORT || 4400;
 app.listen(PORT,()=>{
     console.log(`Server Started

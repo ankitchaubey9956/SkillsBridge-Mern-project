@@ -54,7 +54,7 @@ const newuser = new userModel({
         expiresIn: process.env.JWT_EXPIRY,
     })
     const isproduction = process.env.MODE == "production"
-    res.cookies("token", token,{
+    res.cookie("token", token,{
         httpOnly: true,
         maxAge: 7* 24* 60 * 60 *1000,
         secure: isproduction,
@@ -63,7 +63,7 @@ const newuser = new userModel({
     return res.send({success:true, message: "login successfully"})
  
  }
-// async function login(req,res) {}
+// async function login(req,res) 
 async function logout(req,res) {
     res.clearCookie("token");
     return res.send({success:true,message:"logout successfully"});

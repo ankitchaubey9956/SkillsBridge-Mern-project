@@ -6,6 +6,7 @@ import connectToDB from "./config/db/connectToDb.js";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
 import freelancerRoutes from "./routes/freelancerRoutes.js"
+import projectRoutes from "./routes/projectRoutes.js"
 
 
 const app = express();
@@ -19,6 +20,7 @@ app.get("/health",(req,res)=>{
 })
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/freelancer", freelancerRoutes);
+app.use("/api/v1/projects",projectRoutes);
 
 const PORT =  process.env.PORT || 4400;
 app.listen(PORT,()=>{

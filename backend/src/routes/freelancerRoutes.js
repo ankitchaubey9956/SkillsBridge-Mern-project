@@ -5,9 +5,15 @@ import{
     activeFreelancer,
     getFreelancerProfile,
 } from "../controllers/freelancerControllers.js";
+import upload from "../config/upload.js";
 
 const router = express.Router();
-router.post("/active", asycnHandler(authMiddleware), asycnHandler(activeFreelancer),
+router.post("/active", asycnHandler(authMiddleware),
+upload.fields([
+    { name: "profilePic",maxCount: 1},
+    { name: "resume", maxCount: 1},
+]),
+asycnHandler(activeFreelancer),
 );
 router.get("/:id", asycnHandler( getFreelancerProfile));
 

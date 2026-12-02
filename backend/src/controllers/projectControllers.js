@@ -1,0 +1,68 @@
+import projectModel from "../models/projects.js"
+async function createProject(req,res) {
+    const{ title, description,budget, requiredskills,deadline} = req.body;
+    const { userId } = req.user;
+    const newProject = new projectModel({
+        client: userId,
+        title,
+        description,
+        deadline,
+        budget,
+        requiredskills,
+    })
+    const newProjectData = await newProject.save();
+    return res.send({
+        success: true,
+        message: " project Created successfully",
+        data: newProjectData,
+    });
+}
+async function updateProject(req,res) {
+    const{ title, description,budget, requiredskills,deadline} = req.body;
+    const updateProjectData = await projectModel.findByIdAndUpdate(projectId,{
+        title,
+        description,
+        budget,
+        requiredskills,
+        deadline,
+    });
+    return res.send({
+        sucess: true,
+        message: "project updated successfully",
+        data: updateProjectData,
+    })
+}
+async function deleteProject(req,res) {
+    const{ projectId} = req.body;
+    await projectModel.findByIdAndDelete(projectId);
+    return res.send({
+        sucess: true,
+        message:"project Deleted successfully"
+    })
+}
+async function getClientProject(req,res) {
+    const {userId} = req.user;
+    const clientProjects = await projectModel.find({ client: userId});
+    return res.send({
+        success: true,
+        message: "success",
+        data: clientProjects,
+    });
+}
+async function getAllProject(req,res) {
+    const allProjects = await projectModel.find();
+    return res.send({
+        success: true,
+        message: "success",
+        data: allProjects,
+    });
+}
+
+export{
+    createProject,
+    updateProject,
+    deleteProject,
+    getClientProject,
+    
+    getAllProject,
+};

@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 dotenv.config();
 import express from "express"
 import cookieparser from "cookie-parser"
+import cors from "cors"
 import connectToDB from "./config/db/connectToDb.js";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
@@ -12,6 +13,12 @@ import projectRoutes from "./routes/projectRoutes.js"
 const app = express();
 connectToDB();// Connecting to database
 // Adding Global Middlewares
+app.use(
+  cors({
+    origin: process.env.MODE == "development" ? true : process.env.FRONTEND_URL,
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(cookieparser());
 app.use(errorMiddleware);

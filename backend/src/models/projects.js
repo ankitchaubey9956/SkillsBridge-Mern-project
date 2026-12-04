@@ -5,6 +5,7 @@ const projectSchema = new mongoose.Schema({
     title:{ type: String,required: true},
     description : { type: String},
     budget:{ type: Number},
+    category:{ type: String},
     requiredskills : { type: [ String]},
     status:{
         type: String,

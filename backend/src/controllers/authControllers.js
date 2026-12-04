@@ -49,7 +49,7 @@ const newuser = new userModel({
         return res.status(400).send({success:false,message: "email or password is invalid"});
     }
 
-    const jwtpayload = { userId: userData._id,role: userData.role};
+    const jwtpayload = {name: userData.name,email: userData.email, userId: userData._id,role: userData.role};
     const token = jwt.sign(jwtpayload,process.env.JWT_SECRET,{
         expiresIn: process.env.JWT_EXPIRY,
     })
@@ -60,7 +60,7 @@ const newuser = new userModel({
         secure: isproduction,
         samesite: isproduction? "none":"lax",
     });
-    return res.send({success:true, message: "login successfully"})
+    return res.send({success:true, message: "login successfully", data: jwtpayload})
  
  }
 // async function login(req,res) 

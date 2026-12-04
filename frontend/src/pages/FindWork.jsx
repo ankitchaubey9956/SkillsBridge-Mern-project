@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./FindWork.module.css";
 
 import {
@@ -8,6 +8,8 @@ import {
   Clock3,
   Wallet,
 } from "lucide-react";
+
+import api from "../api/api.jsx";
 
 const projects = [
   {
@@ -89,6 +91,22 @@ const categories = [
 ];
 
 const FindWork = () => {
+  const [ projectsData,setProjectsData] = useState([]);
+  const[ loading,setLoading] = useState(false);
+  async function getProjects() {
+    setLoading(true);
+      const response = await api.get("./projects");
+      const data = response.data.data;
+      console.log(data);
+      setProjectsData(data);
+      setLoading(false);
+  }
+    useEffect(()=>{
+      getProjects();
+    },[]);
+    function formatPostdate(createdDate){
+      return createdDate;
+    }
   return (
     <div className={styles.page}>
 
@@ -149,10 +167,10 @@ const FindWork = () => {
 
         {/* Project List */}
         <section className={styles.projectList}>
-          {projects.map((project) => (
+          {projectsData.map((project) => (
             <article
               className={styles.projectCard}
-              key={project.id}
+              key={project._id}
             >
               <div className={styles.cardMain}>
 
@@ -175,7 +193,7 @@ const FindWork = () => {
                 </p>
 
                 <div className={styles.skills}>
-                  {project.skills.map((skill) => (
+                  {project.requiredskills.map((skill) => (
                     <span key={skill}>{skill}</span>
                   ))}
                 </div>
@@ -183,7 +201,7 @@ const FindWork = () => {
                 <div className={styles.projectMeta}>
                   <span>
                     <Clock3 size={14} />
-                    {project.posted}
+                    {formatPosteddate(project.createdAt)}
                   </span>
 
                   <span>{project.proposals}</span>

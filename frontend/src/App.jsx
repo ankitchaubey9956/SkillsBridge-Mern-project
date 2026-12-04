@@ -8,6 +8,7 @@ import ProjectDetails from "./pages/ProjectDetails";
 import HowItWorks from "./pages/HowItWorks";
 import FindTalent from "./pages/FindTalent";
 import { UserContextProvider } from "./context/UserContext";
+import BecomeFreelancer from "./pages/BecomeFreelancer";
 
 
 function App  ()  {
@@ -24,6 +25,8 @@ function App  ()  {
           <Route path="/project" element={<ProjectDetails />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/find-talent" element={<FindTalent />} />
+          <Route path="/become-freelancer" element={<BecomeFreelancer />} />
+          
       </Routes>    
     </BrowserRouter>
 

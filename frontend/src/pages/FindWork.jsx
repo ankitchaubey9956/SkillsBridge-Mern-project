@@ -9,7 +9,7 @@ import {
   Wallet,
 } from "lucide-react";
 
-import api from "../api/api.jsx";
+import api from "../api/Api.jsx";
 
 const projects = [
   {
@@ -201,7 +201,7 @@ const FindWork = () => {
                 <div className={styles.projectMeta}>
                   <span>
                     <Clock3 size={14} />
-                    {formatPosteddate(project.createdAt)}
+                    {formatPostdate(project.createdAt)}
                   </span>
 
                   <span>{project.proposals}</span>

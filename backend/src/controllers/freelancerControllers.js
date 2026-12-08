@@ -7,17 +7,17 @@ async function activeFreelancer(req,res) {
     const newFreelancer = new freelancerModel({
         user: userId,
         bio,
-        skills,
+        skills: JSON.parse(skills),
         hourlyRate,
         experience,
-        projects,
-        profilePic: profilePic.filename,
-        resume: resume.filename,
-    })
+        projects: JSON.parse(projects),
+        profilePic: profilePic[0].filename,
+        resume: resume[0].filename,
+    });
     const newFreelancerData = await newFreelancer.save();
     await userModel.findByIdAndUpdate(userId,{ role: " freelancer"});
     return res.send({
-        sucess: true,
+        success: true,
         message: " freelancer Account Created successfully",
         data: newFreelancerData,
     });

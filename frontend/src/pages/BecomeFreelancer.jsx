@@ -1,6 +1,7 @@
 import { useState } from "react";
 import styles from "./BecomeFreelancer.module.css";
 import {X} from "lucide-react"
+import api from "../api/api";
 
 const BecomeFreelancer = () => {
   const [ data, setData] = useState({
@@ -53,8 +54,38 @@ const BecomeFreelancer = () => {
     setData({...data.projects.filter((_, curr != index),
     )})
   }
-  function handleSubmit(e){
+    async function handleSubmit(e){
     e.preventDefault();
+    // console.log(data);
+    const formData = new FormData();
+    for (let key in data){
+      if( key == "projects" || key == "skills"){
+        formData.append(key, JSON.stringify(data[key]));
+      } else{
+        formData.append(key,data[key]);
+      }
+      
+      
+    }
+    const response = await api.post("/freelancer/active", formData);
+    if ( response.data.success) {
+      alert("Freelancer Profile Created!");
+      setData({
+        profilePic: null,
+    bio:"",
+    expertise: "",
+    experience:"",
+    hourlyRate: 0,
+    location: "",
+    skills : [],
+    projects: [{ link: "", details: ""}],
+    resume: null,
+
+      })
+    }
+   
+    console.log(response);
+    
   }
   return (
     <div className={styles.page}>
@@ -221,7 +252,7 @@ const BecomeFreelancer = () => {
                     <input type="url" placeholder="https://yourproject.com"
                     name="link"
                     value={project.link}
-                    onChange={(e)=> handleProjectDetailschange(index,e)} />
+                    onChange={(e)=> handleProjectDetailsChange(index,e)} />
                   </div>
 
                   <div className={styles.field}>
@@ -230,7 +261,7 @@ const BecomeFreelancer = () => {
                     <textarea rows="2" placeholder="Describe your project..." 
                     name="details"
                     value={project.details}
-                    onChange={(e)=> handleProjectDetailschange(index,e)} 
+                    onChange={(e)=> handleProjectDetailsChange(index,e)} 
                     />
                     <button className={styles.removeProjectBtn}>Remove project</button>
                   </div>
@@ -267,7 +298,9 @@ const BecomeFreelancer = () => {
 
                   <span className={styles.browseButton}>Browse</span>
 
-                  <input type="file" accept=".pdf" hidden />
+                  <input type="file" accept=".pdf" hidden 
+                  name = "resume" 
+                  onChange={handleChange} />
                 </label>
               </div>
 
@@ -277,9 +310,9 @@ const BecomeFreelancer = () => {
                   By continuing, you agree to SkillsBridge Terms & Conditions.
                 </p>
 
-                <button type="button" className={styles.submitButton} onClick={()=> handleRemoveProject(index)}>
-                  Create Freelancer Profile →
-                </button>
+                <input type="submit"
+                className={ styles.submitButton}
+                value={" create Freelancer Profile"} />
               </div>
             </form>
           </div>

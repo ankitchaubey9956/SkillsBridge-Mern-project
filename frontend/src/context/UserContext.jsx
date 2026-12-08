@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import api from "../api/api";
 const UserContext = createContext();
 
@@ -36,7 +36,20 @@ function UserContextProvider({ children }) {
       return { success: false, message: err.message };
     }
   }
-
+  async function getme() {
+    try{
+      const response = await api.get("/auth/me");
+      if( response.data.success){
+        setUser(response.data.data)
+      }
+    } catch (err){
+      console.log(err);
+    }
+    
+  }
+   useEffect(()=>{
+    getme();
+   }, []);
   return (
     <UserContext.Provider value={{ user, setUser, login, register }}>
       {children}

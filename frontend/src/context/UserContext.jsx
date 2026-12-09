@@ -47,11 +47,21 @@ function UserContextProvider({ children }) {
     }
     
   }
+  async function logout() {
+    try{
+      const response = await api.post("/auth/logout");
+      console.log(response.data);
+      setUser(null);
+    } catch(err){
+      console.log(err);
+    }
+    
+  }
    useEffect(()=>{
     getme();
    }, []);
   return (
-    <UserContext.Provider value={{ user, setUser, login, register }}>
+    <UserContext.Provider value={{ user, setUser, login, register, logout }}>
       {children}
     </UserContext.Provider>
   );

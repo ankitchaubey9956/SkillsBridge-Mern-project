@@ -1,7 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import api from "../api/Api";
+import api from "../api/api";
 import {
   Search,
   MapPin,
@@ -89,6 +89,10 @@ function FindTalent() {
       setFreelancerData(data);
       setLoading(false);
   }
+     function getProfileImageUrl(profilePicUrl) {
+      const IMAGE_URL = `${import.meta.env.VITE_API_URL}/uploads/${profilePicUrl}`
+      return IMAGE_URL;
+     }
     useEffect(()=>{
       getFreelancers();
     },[]);
@@ -134,7 +138,7 @@ function FindTalent() {
               </div>
 
               <span className={styles.resultCount}>
-                {freelancers.length} freelancers
+                {freelancerData.length} freelancers
               </span>
             </div>
 
@@ -157,7 +161,8 @@ function FindTalent() {
                 <article className={styles.freelancerCard} key={freelancer._id}>
                   <div className={styles.profileTop}>
                     <div className={styles.avatar}>
-                      {freelancer.initials}
+                      <img src= { getProfileImageUrl(freelancer.profilePic )} alt= {freelancer.user?.name + "  's profile image"} />
+                      
                     </div>
 
                     <div className={styles.profileInfo}>
@@ -170,7 +175,7 @@ function FindTalent() {
 
                       <div className={styles.location}>
                         <MapPin size={14} />
-                        {freelancer.location}
+                        {freelancer.location || "N/A"}
                       </div>
                     </div>
 
@@ -193,14 +198,16 @@ function FindTalent() {
 
                   <div className={styles.cardFooter}>
                     <div className={styles.stats}>
+                      
+
                       <span>
-                        <Star size={15} className={styles.star} />
-                        {freelancer.rating}
+                        <BriefcaseBusiness size={15} />
+                        {freelancer.projects?.length} projects
                       </span>
 
                       <span>
                         <BriefcaseBusiness size={15} />
-                        {freelancer.projects} projects
+                        {freelancer.experience} 
                       </span>
 
                       <span
@@ -218,9 +225,9 @@ function FindTalent() {
                     </div>
 
                     <div className={styles.actions}>
-                      <strong>{freelancer.hourlyRate}</strong>
+                      <strong>₹{freelancer.hourlyRate}/ hr</strong>
                       <Link
-                        to={`/freelancer/${freelancer.id}`}
+                        to={`/freelancer/${freelancer._id}`}
                         className={styles.viewButton}
                       >
                         View Profile

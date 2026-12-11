@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 
 import api from "../api/api.jsx";
-import AddProjectModel from "../components/AddProjectModel.jsx";
 
 const projects = [
   {
@@ -110,8 +109,7 @@ const FindWork = () => {
     }
   return (
     <div className={styles.page}>
-      <AddProjectModel/>
-
+     
       <main className={styles.container}>
 
         {/* Page Heading */}

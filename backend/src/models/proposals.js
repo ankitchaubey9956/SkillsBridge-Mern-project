@@ -5,8 +5,8 @@ import mongoose  from "mongoose";
     bidAmount:{ type: Number},
     completeDays: { type: Number},
     status: {
-        typee : String,
-        enum: ["pending", " accepet"," reject"],
+        type : String,
+        enum: ["pending", " accept"," reject"],
         default: "pending",
     },
     proposalText : { type: String},

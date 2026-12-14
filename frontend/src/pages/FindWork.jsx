@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import styles from "./FindWork.module.css";
+import { useNavigate } from "react-router-dom";
 
 import {
   Search,
@@ -93,6 +94,7 @@ const categories = [
 const FindWork = () => {
   const [ projectsData,setProjectsData] = useState([]);
   const[ loading,setLoading] = useState(false);
+  const navigate = useNavigate();
   async function getProjects() {
     setLoading(true);
       const response = await api.get("./projects");
@@ -106,6 +108,11 @@ const FindWork = () => {
     },[]);
     function formatPostdate(createdDate){
       return createdDate;
+    }
+
+    function handleViewDetails(projectId){
+      navigate(`/project/${projectId}`);
+
     }
   return (
     <div className={styles.page}>
@@ -223,7 +230,8 @@ const FindWork = () => {
 
                 <button
                   type="button"
-                  className={styles.viewBtn}
+                  className={styles.viewBtn} 
+                  onClick={()=> handleViewDetails(project._id)}
                 >
                   View Details
                   <ArrowUpRight size={15} />

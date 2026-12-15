@@ -1,7 +1,7 @@
 import styles from "./MyProjects.module.css";
 import AddProjectModel from "../components/AddProjectModel"
 import { useEffect, useState } from "react";
-import api from "../api/api";
+import api from "../api/Api";
 
 const projects = [
   {
@@ -138,6 +138,28 @@ function MyProjects(){
   useEffect(()=> {
     getProjectsData();
   }, [])
+
+  function getProfileUrl(url){
+    const IMAGE_URL = `${import.meta.env.VITE_API_URL}/uploads/${url}`;
+    return IMAGE_URL;
+  }
+
+  async function handleAcceptProposal(projectId, freelancerId) {
+    try{
+      const response = await api.post("/projects/accept",{
+        projectId,
+        freelancerId,
+      })
+      if( response.data?.success){
+        alert("project Accepted successfully");
+      }
+    } catch (err){
+        console.log(err);
+        alert("Error Accepting Proposal");
+      }
+    }
+    
+  
 
 
 
@@ -316,7 +338,7 @@ function MyProjects(){
                             <div className={styles.applicantTop}>
                               <div className={styles.applicantProfile}>
                                 <img
-                                  src={applicant.freelancer.profilePic}
+                                  src={getProfileUrl(applicant.freelancer.profilePic)}
                                   alt={applicant.freelancer.name}
                                 />
 
@@ -367,7 +389,8 @@ function MyProjects(){
                               </span>
 
                               {applicant.status === "pending" && (
-                                <button className={styles.acceptBtn}>
+                                <button className={styles.acceptBtn}
+                                onClick={()=> handleAcceptProposal(project._id,applicant._id,)}>
                                   ✓ Accept Applicant
                                 </button>
                               )}

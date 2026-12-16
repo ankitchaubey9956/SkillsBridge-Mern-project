@@ -111,7 +111,7 @@ const ProjectDetails = () => {
   // const category = getCategory(project.requiredSkills);
   const [project, setProject] = useState({ requiredskills: [], client: {} });
   const category = project.category;
-  const [ isModelOpen, setModelOpen] = useState(true);
+  const [ isModelOpen, setModelOpen] = useState(false);
 
   async function getProjectData() {
     try {

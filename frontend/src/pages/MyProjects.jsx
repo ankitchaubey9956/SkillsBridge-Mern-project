@@ -1,7 +1,7 @@
 import styles from "./MyProjects.module.css";
 import AddProjectModel from "../components/AddProjectModel"
 import { useEffect, useState } from "react";
-import api from "../api/Api";
+import api from "../api/api";
 
 const projects = [
   {
@@ -144,14 +144,14 @@ function MyProjects(){
     return IMAGE_URL;
   }
 
-  async function handleAcceptProposal(projectId, freelancerId) {
+  async function handleAcceptProposal(proposalId, freelancerId) {
     try{
       const response = await api.post("/projects/accept",{
-        projectId,
+        proposalId,
         freelancerId,
       })
       if( response.data?.success){
-        alert("project Accepted successfully");
+        alert("Project Accepted successfully");
       }
     } catch (err){
         console.log(err);
@@ -159,8 +159,16 @@ function MyProjects(){
       }
     }
     
-  
-
+    async function handleMarkProjectComplete(projectId) {
+      try{
+        const response = await api.post("/projects/mark-complete",{projectId})
+        console.log(response);
+      } catch (err){
+        console.log(err);
+        alert("Some Error Occured");
+      }
+      
+    }
 
 
   return (
@@ -304,9 +312,14 @@ function MyProjects(){
                     </button>
 
                     {acceptedApplicant && (
-                      <span className={styles.hiredText}>
+                      <div className={styles.acceptedApplicantContainer}>
+                        <span className={styles.hiredText}>
                         ✓ Freelancer Hired
                       </span>
+                      <button className={styles.markCompleteButton} onClick={()=> handleMarkProjectComplete(project._id)}>
+                        Mark Completed
+                      </button>
+                      </div>
                     )}
                   </div>
 
@@ -390,7 +403,7 @@ function MyProjects(){
 
                               {applicant.status === "pending" && (
                                 <button className={styles.acceptBtn}
-                                onClick={()=> handleAcceptProposal(project._id,applicant._id,)}>
+                                onClick={()=> handleAcceptProposal(applicant._id,applicant.freelancer._id)}>
                                   ✓ Accept Applicant
                                 </button>
                               )}

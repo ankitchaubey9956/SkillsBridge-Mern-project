@@ -6,7 +6,7 @@ import mongoose  from "mongoose";
     completeDays: { type: Number},
     status: {
         type : String,
-        enum: ["pending", " accept"," reject"],
+        enum: ["pending", "ssssssssdaccept"," reject"],
         default: "pending",
     },
     proposalText : { type: String},

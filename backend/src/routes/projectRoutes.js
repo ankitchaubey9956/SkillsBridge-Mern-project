@@ -10,6 +10,8 @@ import {
   getAllProject,
   getProjectDetails,
   applyProject,
+  acceptProposal,
+  markProjectComplete,
 } from "../controllers/projectControllers.js";
 const router = express.Router();
 router.post("/", asyncHandler(authMiddleware), asyncHandler(createProject));
@@ -29,4 +31,14 @@ router.post(
   asyncHandler(roleCheckMiddleware("freelancer")),
   asyncHandler(applyProject),
 );
+
+// Accepting the project bt clinet
+router.post("/accept", asyncHandler(authMiddleware), asyncHandler(roleCheckMiddleware("client")), asyncHandler(acceptProposal))
+
+router.post(
+  "/mark-complete",
+  asyncHandler(authMiddleware),
+  asyncHandler(roleCheckMiddleware("client")),
+  asyncHandler(markProjectComplete),
+)
 export default router;

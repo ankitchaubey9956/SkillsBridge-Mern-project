@@ -33,10 +33,10 @@ function UserAvatar(){
                 {
                     user?.role == "client" ? 
                     <li>
-                        <Link>My Project</Link>
+                        <Link to="/my-projects">My Project</Link>
                     </li> :
                     <li>
-                        <Link>My Application</Link>
+                        <Link to="/my-applications">My Application</Link>
                     </li>
                 }
                <button onClick={() => {logout();

@@ -1,7 +1,7 @@
-import{ BrowserRouter, Routes, Route} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import Home from "./pages/Home"
+import Home from "./pages/Home";
 import Header from "./components/Header";
 import FindWork from "./pages/FindWork";
 import ProjectDetails from "./pages/ProjectDetails";
@@ -12,32 +12,37 @@ import BecomeFreelancer from "./pages/BecomeFreelancer";
 import FreelancerProfile from "./pages/FreelancerProfile";
 import MyProjects from "./pages/MyProjects";
 import MyApplications from "./pages/MyApplications";
+import RoleBasedProtectedRoutes from "./protectedRoutes/RoleBasedProtectedRoutes";
+import WithoutLoginAccessRoutes from "./protectedRoutes/WithoutLoginAccessRoutes";
 
-
-function App  ()  {
+function App() {
   return (
-    <UserContextProvider>  
+    <UserContextProvider>
       <BrowserRouter>
-    <Header/>
-    
-     <Routes>
-      <Route path = "/" element = { <Home/>}/>
-      <Route path = "/login" element = {<Login/>}/>
-      <Route path = "/register" element = {<Register/>}/>
-       <Route path="/find-work" element={<FindWork />} />
-          <Route path="/project/:projectId" element={<ProjectDetails />} />
+        <Header />
+
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<WithoutLoginAccessRoutes><Login /></WithoutLoginAccessRoutes>} />
+          <Route path="/register" element={<WithoutLoginAccessRoutes><Register /></WithoutLoginAccessRoutes>} />
+          <Route path="/find-work" element={<FindWork />} />
+          <Route
+            path="/project/:projectId"
+            element={
+              <RoleBasedProtectedRoutes allowedRoles={["client", "freelancer"]}>
+                <ProjectDetails />
+              </RoleBasedProtectedRoutes>
+            }
+          />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/find-talent" element={<FindTalent />} />
-          <Route path="/become-freelancer" element={<BecomeFreelancer />} />
-          <Route path="/freelancer/:id" element ={ <FreelancerProfile />} />
-          <Route path="/my-projects" element ={<MyProjects/>} />
-          <Route path="/my-applications" element ={<MyApplications/>} />
-          
-          
-      </Routes>    
-    </BrowserRouter>
-
+          <Route path="/become-freelancer" element={<RoleBasedProtectedRoutes allowedRoles={["client"]}><BecomeFreelancer /></RoleBasedProtectedRoutes> } />
+          <Route path="/freelancer/:id" element={<RoleBasedProtectedRoutes allowedRoles={["freelancer","client"]}><FreelancerProfile /></RoleBasedProtectedRoutes>} />
+          <Route path="/my-projects" element={<RoleBasedProtectedRoutes allowedRoles={["client"]}><MyProjects /></RoleBasedProtectedRoutes>} />
+          <Route path="/my-applications" element={<RoleBasedProtectedRoutes allowedRoles={["freelancer"]}><MyApplications /></RoleBasedProtectedRoutes>} />
+        </Routes>
+      </BrowserRouter>
     </UserContextProvider>
-  )
+  );
 }
 export default App;

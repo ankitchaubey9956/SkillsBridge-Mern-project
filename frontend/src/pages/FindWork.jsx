@@ -94,18 +94,25 @@ const categories = [
 const FindWork = () => {
   const [ projectsData,setProjectsData] = useState([]);
   const[ loading,setLoading] = useState(false);
+  const [pagination,setpagination] = useState({page: 1, hasmoreData: true});
+  
   const navigate = useNavigate();
   async function getProjects() {
     setLoading(true);
-      const response = await api.get("./projects");
+      const response = await api.get(`/projects?page=${pagination.page}`);
       const data = response.data.data;
+      const paginationData = response.data?.pagination;
       console.log(data);
-      setProjectsData(data);
+      setProjectsData([...projectsData, ...data]);
+      setpagination({...pagination, hasmoreData: paginationData.hasmoreData});
       setLoading(false);
+  }
+  function handleLoadMoreProjects(){
+    setpagination({...pagination,page: pagination.page + 1});
   }
     useEffect(()=>{
       getProjects();
-    },[]);
+    },[pagination.page]);
     function formatPostdate(createdDate){
       return createdDate;
     }
@@ -243,9 +250,12 @@ const FindWork = () => {
           ))}
         </section>
 
+        {pagination.hasmoreData && (
+
         <div className={styles.pagination}>
-          <button type="button">Load More Projects</button>
+          <button type="button" onClick={handleLoadMoreProjects} disabled={loading}> {loading ? "loading..." : "load More Projects"}</button>
         </div>
+        )}
 
       </main>
     </div>
